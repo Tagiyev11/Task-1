@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SenRafy - Giriş</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .brand-name {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+
+        .brand-name .sen {
+            color: #D4AF37;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .password-container {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #666;
+            font-size: 14px;
+            padding: 4px;
+        }
+
+        .password-toggle:hover {
+            color: #D4AF37;
+        }
+
+        .forgot-password {
+            text-align: right;
+            margin-bottom: 24px;
+        }
+
+        .forgot-password a {
+            color: #D4AF37;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        .login-button {
+            width: 100%;
+            background: linear-gradient(135deg, #D4AF37 0%, #B8941F 100%);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .login-button:active {
+            transform: translateY(0);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 24px 0;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e1e5e9;
+        }
+
+        .divider span {
+            padding: 0 16px;
+        }
+
+        .signup-link {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .signup-link a {
+            color: #D4AF37;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c33;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .success-message {
+            background: #efe;
+            color: #363;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 24px;
+                margin: 10px;
+            }
+
+            .brand-name {
+                font-size: 24px;
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+        }
+
+        /* Loading state */
+        .login-button.loading {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .login-button.loading::after {
+            content: '';
+            width: 16px;
+            height: 16px;
+            border: 2px solid transparent;
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-left: 8px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <img src="WhatsApp Image 2025-08-16 at 16.59.55 (1).jpeg" alt="SenRafy Logo">
+        </div>
+        
+        <h1 class="brand-name">
+            <span class="sen">Sen</span>Rafy
+        </h1>
+        
+        <p class="subtitle">Hesabınıza giriş yapın</p>
+
+        <div class="error-message" id="errorMessage"></div>
+        <div class="success-message" id="successMessage"></div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label class="form-label" for="email">E-posta</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    class="form-input" 
+                    placeholder="ornek@email.com"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="password">Şifre</label>
+                <div class="password-container">
+                    <input 
+                        type="password" 
+                        id="password" 
+                        class="form-input" 
+                        placeholder="Şifrenizi girin"
+                        required
+                    >
+                    <button type="button" class="password-toggle" id="passwordToggle">
+                        Göster
+                    </button>
+                </div>
+            </div>
+
+            <div class="forgot-password">
+                <a href="#" id="forgotPassword">Şifremi unuttum</a>
+            </div>
+
+            <button type="submit" class="login-button" id="loginButton">
+                Giriş Yap
+            </button>
+        </form>
+
+        <div class="divider">
+            <span>veya</span>
+        </div>
+
+        <p class="signup-link">
+            Hesabınız yok mu? <a href="signup.html" id="signupLink">Kayıt olun</a>
+        </p>
+    </div>
+
+    <script>
+        // DOM elements
+        const loginForm = document.getElementById('loginForm');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const passwordToggle = document.getElementById('passwordToggle');
+        const loginButton = document.getElementById('loginButton');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+        const forgotPassword = document.getElementById('forgotPassword');
+        const signupLink = document.getElementById('signupLink');
+
+        // Password visibility toggle
+        passwordToggle.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.textContent = type === 'password' ? 'Göster' : 'Gizle';
+        });
+
+        // Show message function
+        function showMessage(message, isError = true) {
+            hideMessages();
+            if (isError) {
+                errorMessage.textContent = message;
+                errorMessage.style.display = 'block';
+            } else {
+                successMessage.textContent = message;
+                successMessage.style.display = 'block';
+            }
+        }
+
+        // Hide messages function
+        function hideMessages() {
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+        }
+
+        // Form validation
+        function validateForm() {
+            const email = emailInput.value.trim();
+            const password = passwordInput.value.trim();
+
+            if (!email) {
+                showMessage('E-posta adresi gereklidir.');
+                emailInput.focus();
+                return false;
+            }
+
+            if (!isValidEmail(email)) {
+                showMessage('Geçerli bir e-posta adresi girin.');
+                emailInput.focus();
+                return false;
+            }
+
+            if (!password) {
+                showMessage('Şifre gereklidir.');
+                passwordInput.focus();
+                return false;
+            }
+
+            if (password.length < 6) {
+                showMessage('Şifre en az 6 karakter olmalıdır.');
+                passwordInput.focus();
+                return false;
+            }
+
+            return true;
+        }
+
+        // Email validation
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Simulate login process
+        function simulateLogin(email, password) {
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    // Demo credentials for testing
+                    if (email === 'demo@senrafy.com' && password === '123456') {
+                        resolve({ success: true, message: 'Giriş başarılı!' });
+                    } else {
+                        reject({ success: false, message: 'E-posta veya şifre hatalı.' });
+                    }
+                }, 1500);
+            });
+        }
+
+        // Form submit handler
+        loginForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (!validateForm()) {
+                return;
+            }
+
+            const email = emailInput.value.trim();
+            const password = passwordInput.value.trim();
+
+            // Show loading state
+            loginButton.classList.add('loading');
+            loginButton.disabled = true;
+            hideMessages();
+
+            try {
+                const result = await simulateLogin(email, password);
+                showMessage(result.message, false);
+                
+                // Redirect after successful login (simulate)
+                setTimeout(() => {
+                    alert('Yönlendiriliyor... (Demo)');
+                }, 1000);
+                
+            } catch (error) {
+                showMessage(error.message, true);
+            } finally {
+                // Remove loading state
+                loginButton.classList.remove('loading');
+                loginButton.disabled = false;
+            }
+        });
+
+        // Forgot password handler
+        forgotPassword.addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Şifre sıfırlama özelliği yakında eklenecek.');
+        });
+
+        // Signup link handler
+        signupLink.addEventListener('click', function(e) {
+            // Link will navigate to signup.html naturally
+        });
+
+        // Input focus effects
+        [emailInput, passwordInput].forEach(input => {
+            input.addEventListener('focus', hideMessages);
+        });
+
+        // Demo info
+        console.log('Demo giriş bilgileri:');
+        console.log('E-posta: demo@senrafy.com');
+        console.log('Şifre: 123456');
+    </script>
+</body>
+</html>
